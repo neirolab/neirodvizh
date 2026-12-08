@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нейро-движ — закрытый клуб: нейросети для вашего блога</title>
+<meta name="description" content="Закрытый клуб Нейро-движ: нейрофото, нейровидео, готовые решения и AI-академия. 3 дня бесплатно.">
+<meta property="og:title" content="Нейро-движ — закрытый клуб по нейросетям">
+<meta property="og:description" content="Контент для блога без съёмок и дизайнера. 3 дня бесплатно.">
+<meta property="og:image" content="k02.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070d; --bg2:#0e0e18; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.1);
+    --ink:#f2f1f7; --muted:#a3a1b5; --violet:#8b5cf6; --pink:#ec4899; --cyan:#22d3ee; --lime:#c6f432;
+    --grad:linear-gradient(100deg,#a78bfa 0%,#f472b6 50%,#22d3ee 100%);
+    --r:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Unbounded,"Segoe UI",Arial,sans-serif;font-weight:700;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4.4vw,44px)} h3{font-size:20px}
+  p{margin:0 0 1em} a{color:inherit} img{max-width:100%;display:block}
+  .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .muted{color:var(--muted)}
+  .todo{background:#ffe27a;color:#000;padding:0 5px;border-radius:5px;font-weight:600}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px}
+  .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  section{padding:80px 0 0;position:relative}
+
+  /* фоновое свечение */
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+
+  /* кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;
+    border-radius:16px;padding:17px 26px;font-size:17px;transition:transform .2s, box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.main{background:var(--grad);color:#0a0a12;box-shadow:0 10px 40px rgba(236,72,153,.35)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04)}
+
+  /* верхняя полоска */
+  .top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,7,13,.7);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:Unbounded,Arial,sans-serif;font-weight:700;font-size:17px;text-decoration:none}
+  .logo small{display:block;font:12px/1 -apple-system,Segoe UI,Arial,sans-serif;color:var(--muted);letter-spacing:.08em;margin-top:3px}
+  .top .btn{padding:10px 16px;font-size:14px;border-radius:12px}
+
+  /* шапка */
+  .hero{padding:70px 0 40px;position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(36px,6.4vw,68px);margin-bottom:20px}
+  .hero .lead{font-size:clamp(17px,2.2vw,20px);color:#d6d4e4;max-width:560px;margin-bottom:28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+  .stats b{display:block;font-family:Unbounded,Arial,sans-serif;font-size:30px}
+  .stats span{font-size:14px;color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:#d6d4e4;background:rgba(255,255,255,.03)}
+  .stack{position:relative;height:460px}
+  .stack img{position:absolute;width:62%;border-radius:18px;border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .stack img:nth-child(1){left:0;top:40px;transform:rotate(-7deg)}
+  .stack img:nth-child(2){right:0;top:0;transform:rotate(6deg)}
+  .stack img:nth-child(3){left:20%;top:110px;z-index:2}
+
+  .stack img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+  /* бегущая строка */
+  .marquee{overflow:hidden;border-block:1px solid var(--line);margin-top:30px;background:rgba(255,255,255,.02)}
+  .marquee div{display:flex;gap:40px;white-space:nowrap;padding:16px 0;width:max-content;animation:run 40s linear infinite;
+    font-family:Unbounded,Arial,sans-serif;font-size:18px;color:#cfcde0}
+  .marquee span:nth-child(even){color:var(--pink)}
+  @keyframes run{to{transform:translateX(-50%)}}
+
+  /* что такое */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .list{list-style:none;padding:0;margin:0}
+  .list li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+  .list li:before{content:"✦";position:absolute;left:4px;top:11px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:18px}
+  /* макет поста */
+  .tg{background:#17182a;border:1px solid var(--line);border-radius:20px;padding:14px;max-width:420px;margin:0 auto;
+    box-shadow:0 30px 80px rgba(139,92,246,.25)}
+  .tg .head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .tg .ava{width:40px;height:40px;border-radius:50%;background:var(--grad)}
+  .tg .head b{display:block;font-size:15px} .tg .head span{font-size:13px;color:var(--muted)}
+  .tg img{border-radius:12px;margin-bottom:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .tg p{font-size:15px;margin:0 0 8px}
+  .tg .tags{color:#7dd3fc;font-size:14px}
+  .tg .reac{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .tg .reac span{background:rgba(255,255,255,.07);border-radius:99px;padding:3px 10px;font-size:13px}
+
+  /* карточки кому */
+  .scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:26px}
+  .who{flex:0 0 min(82%,300px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+  .who .em{font-size:38px;margin-bottom:10px}
+  .who p{color:#d6d4e4;font-size:15px;flex:1}
+  .who .start{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+  .who .start b{color:var(--lime);font-weight:600}
+  .hint{font-size:13px;color:var(--muted)}
+
+  /* разделы */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .sec{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;min-height:220px}
+  .sec .n{font-family:Unbounded,Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .sec h3{margin-top:30px}
+  .sec p{font-size:15px;color:#d6d4e4;margin:0}
+  .sec.big{grid-column:span 2;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(236,72,153,.12) 60%,rgba(34,211,238,.1))}
+  .sec .orb{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;filter:blur(40px);opacity:.55}
+
+  /* тема месяца */
+  .month{position:relative;overflow:hidden;border-radius:28px;padding:40px 30px;border:1px solid var(--line);
+    background:radial-gradient(500px 260px at 90% 0%,rgba(236,72,153,.28),transparent 70%),
+      radial-gradient(500px 300px at 0% 100%,rgba(34,211,238,.2),transparent 70%),var(--bg2)}
+  .month .badge{display:inline-block;background:var(--lime);color:#0a0a12;font-weight:700;font-size:13px;border-radius:99px;
+    padding:5px 12px;letter-spacing:.06em;margin-bottom:16px}
+  .month .items{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .month .it{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:15px}
+  .month .it b{display:block;margin:6px 0 4px;font-size:16px}
+  .month .it span{color:var(--muted);font-size:14px}
+
+  /* бесплатное готовое решение */
+  .free{position:relative;border-radius:28px;padding:36px 28px;border:1px solid rgba(198,244,50,.35);
+    background:radial-gradient(500px 260px at 100% 0%,rgba(198,244,50,.12),transparent 70%),var(--bg2)}
+  .free .badge{display:inline-block;background:var(--lime);color:#0a0a12;font-weight:700;font-size:13px;border-radius:99px;
+    padding:5px 12px;letter-spacing:.06em;margin-bottom:16px}
+  .ba{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0}
+  .ba figure{margin:0;flex:0 1 280px}
+  .ba .slot{aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(139,92,246,.2),rgba(34,211,238,.08))}
+  .ba .slot{position:relative}
+  .ba .slot .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:10px}
+  .ba .slot img{position:relative;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .ba figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:8px}
+  .ba figcaption b{color:var(--ink)}
+  .ba-arr{font-size:30px;color:var(--pink)}
+  ol.howto{padding-left:22px;margin:0 0 22px;color:#d6d4e4} ol.howto li{margin-bottom:6px}
+  details.pr{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px}
+  details.pr summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:12px;font-weight:600}
+  details.pr summary::-webkit-details-marker{display:none}
+  details.pr summary:before{content:"›";flex:0 0 28px;height:28px;border-radius:50%;background:var(--grad);color:#0a0a12;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;transition:transform .2s}
+  details.pr[open] summary:before{transform:rotate(90deg)}
+  details.pr summary small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  details.pr .pbody{padding:0 20px 20px}
+  details.pr pre{white-space:pre-wrap;word-wrap:break-word;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;
+    padding:16px;margin:0 0 14px;max-height:420px;overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e7e5f2}
+  .copy{appearance:none;border:0;cursor:pointer;background:var(--grad);color:#0a0a12;font:700 15px/1 inherit;font-family:inherit;
+    padding:14px 20px;border-radius:12px}
+  .copy.ok{background:var(--lime)}
+
+  /* что можно научиться создавать */
+  h3.wh{margin:34px 0 0;font-size:20px}
+  .reels .rf{margin:0;flex:0 0 auto;scroll-snap-align:start}
+  .reels .rf .reel{width:min(62vw,250px)}
+  .reels figcaption,.photos figcaption{margin-top:10px;font-size:14px;font-weight:600;color:#e7e5f2;max-width:min(62vw,250px)}
+  .reels figcaption:before,.photos figcaption:before{content:"✦ ";color:var(--pink)}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;gap:14px;margin-top:22px}
+  .photos figure{margin:0}
+  .photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+  .photos figcaption{max-width:none}
+
+  /* урок из клуба */
+  .lesson{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:28px;align-items:start}
+  .lvideo{position:sticky;top:80px}
+  .lvideo:after{content:"видео-урок · 2,5 мин";display:block;text-align:center;font-size:13px;color:var(--muted);padding:8px 0;background:var(--bg2)}
+  .stages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+  .stages div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .stages b{font-family:Unbounded,Arial,sans-serif;font-size:12px;color:var(--lime);letter-spacing:.06em}
+  .stages span{display:block;font-weight:700;color:var(--ink);margin:4px 0 6px}
+  .stages p{font-size:14px;margin:0}
+  .ai3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 16px}
+  .ai3 div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+  .ai3 ul{margin:8px 0 0;padding-left:18px}
+  .ai3 li{margin-bottom:4px}
+  .lvideo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;
+    box-shadow:0 30px 70px rgba(139,92,246,.25);min-height:200px}
+  .lvideo video{position:relative;z-index:1;width:100%;max-height:78vh;display:block;background:#000}
+  .lvideo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .ltext{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .lbody{padding:24px 24px 0;max-height:1100px;overflow:hidden;font-size:16px;color:#dcdaea}
+  .lbody h3{font-size:17px;margin:22px 0 10px;color:var(--ink)}
+  .lbody a{color:#7dd3fc}
+  .lbody .quote{border-left:3px solid var(--pink);padding:8px 14px;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;font-style:italic}
+  .lfade{position:relative;margin-top:-180px;padding:150px 24px 24px;text-align:center;
+    background:linear-gradient(180deg,rgba(14,14,24,0) 0%,rgba(14,14,24,.92) 45%,#0e0e18 70%)}
+  .lfade p{color:var(--ink);font-size:15px;margin-bottom:16px}
+
+  /* мини-курсы */
+  .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-height:150px;
+    display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+  .course:hover{border-color:rgba(236,72,153,.5);transform:translateY(-3px)}
+  .course .cn{font-family:Unbounded,Arial,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.06em}
+  .course .ce{font-size:28px}
+  .course b{font-size:16px;line-height:1.3}
+  .course.now{background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(236,72,153,.18));border-color:rgba(236,72,153,.5)}
+  .course.now .cn{color:var(--lime)}
+  .course.next{border-style:dashed;opacity:.7;justify-content:center}
+  .course .cover{width:calc(100% + 40px);margin:-20px -20px 6px;aspect-ratio:4/3;object-fit:cover;
+    border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
+  .course{overflow:hidden}
+  .mhead{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+  .mhead img{border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);transform:rotate(2deg)}
+  .mhead .mvid{width:100%;max-width:300px;justify-self:center;transform:rotate(2deg)}
+  .mhead .mvid video{object-fit:cover}
+  .shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 20px;margin-top:10px}
+  .shots{align-items:flex-start}
+  .phone{flex:0 0 auto;width:280px;scroll-snap-align:start;border-radius:24px;padding:6px;
+    background:linear-gradient(160deg,rgba(167,139,250,.6),rgba(244,114,182,.4),rgba(34,211,238,.5));
+    box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .phone img{width:100%;height:auto;border-radius:19px;cursor:zoom-in;background:#000}
+  /* видео-работы */
+  .reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:26px}
+  .reel{position:relative;flex:0 0 auto;width:min(70vw,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;
+    scroll-snap-align:start;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);background:#000}
+  .reel video{width:100%;height:100%;object-fit:cover;display:block}
+  .reel .snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:8px 12px;font:600 13px/1 inherit;
+    font-family:inherit;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+
+  /* автор */
+  .author{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+  .photo{position:relative;aspect-ratio:4/5;border-radius:26px;padding:3px;background:var(--grad);
+    box-shadow:0 30px 70px rgba(139,92,246,.3)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px;display:block}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}
+  .facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .facts b{display:block;font-family:Unbounded,Arial,sans-serif;font-size:22px;line-height:1.2}
+  .facts span{font-size:14px;color:var(--muted)}
+  .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+  /* работы */
+  .works{columns:3 220px;column-gap:14px;margin-top:28px}
+  .works img{width:100%;border-radius:16px;margin-bottom:14px;break-inside:avoid;border:1px solid var(--line);cursor:zoom-in}
+
+  /* отзывы */
+  .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .rev .who2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .rev .a{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#0a0a12;font-weight:700}
+  .rev p{font-size:15px;color:#d6d4e4;margin:0}
+
+  /* цена */
+  .price{max-width:620px;margin:30px auto 0;border-radius:30px;padding:2px;background:var(--grad)}
+  .price .in{background:var(--bg2);border-radius:28px;padding:34px 28px;text-align:center}
+  .steps2{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0 24px}
+  .steps2 div{text-align:center}
+  .steps2 b{display:block;font-family:Unbounded,Arial,sans-serif;font-size:40px;line-height:1.1}
+  .steps2 .arr{font-size:28px;color:var(--muted)}
+  .price ul{text-align:left;margin:0 auto 26px;max-width:420px}
+  .price .btn{width:100%}
+
+  /* вопросы */
+  details.q{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+  details.q summary{list-style:none;cursor:pointer;padding:20px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary:after{content:"+";font-size:24px;line-height:1;color:var(--pink);transition:transform .2s}
+  details.q[open] summary:after{transform:rotate(45deg)}
+  details.q p{padding:0 22px 20px;margin:0;color:#d6d4e4}
+
+  /* шаги */
+  .join{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  .join div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;font-size:15px}
+  .join b{display:block;font-family:Unbounded,Arial,sans-serif;font-size:28px;margin-bottom:8px}
+
+  .final{text-align:center;padding:90px 0 40px}
+  footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+  #lb.on{display:flex} #lb img{max-height:100%;border-radius:10px}
+
+  @media (max-width:860px){
+    .hero .wrap,.two,.author,.mhead,.lesson{grid-template-columns:1fr}
+    .lbody{max-height:1500px}
+    .lvideo{position:relative;top:auto;max-width:340px;width:100%;margin:0 auto}
+    .stages,.ai3{grid-template-columns:1fr}
+    .photos{grid-template-columns:1fr 1fr}
+    .mhead img{max-width:320px}
+    .mhead .mvid{max-width:260px}
+    .stack{height:380px;max-width:420px;margin:0 auto;width:100%}
+    .grid,.revs{grid-template-columns:1fr}
+    .sec.big{grid-column:auto}
+    .month .items,.join,.courses{grid-template-columns:1fr 1fr}
+    section{padding-top:64px}
+    .photo{max-width:340px;margin:0 auto;width:100%}
+  }
+  @media (max-width:480px){ .month .items,.join{grid-template-columns:1fr} .top .btn{display:none} }
+  @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="logo" href="#">Нейро-движ<small>ЗАКРЫТЫЙ КЛУБ</small></a>
+  <a class="btn main" href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener">3 дня бесплатно</a>
+</div></div>
+
+<header class="hero">
+  <div class="glow" style="width:520px;height:520px;background:#7c3aed;left:-160px;top:-120px"></div>
+  <div class="glow" style="width:420px;height:420px;background:#db2777;right:-120px;top:120px;opacity:.35"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Клуб по нейросетям для блога</div>
+      <h1>Контент для блога — <span class="g">без съёмок и&nbsp;дизайнера</span></h1>
+      <p class="lead">Нейрофото вместо фотосессий, ролики без камеры, обложки и тексты за минуты. В «Нейро-движ» — пошаговые уроки, готовые промпты и новая практическая тема каждый месяц.</p>
+      <div class="cta-row">
+        <a class="btn main" href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener">Попробовать 3 дня бесплатно</a>
+        <a class="btn ghost" href="#inside">Что внутри</a>
+      </div>
+      <div class="stats">
+        <div><b>45</b><span>уроков</span></div>
+        <div><b>35+</b><span>готовых решений</span></div>
+        <div><b>9</b><span>полезных гайдов</span></div>
+        <div><b>7</b><span>мини-курсов</span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <img src="hero1.jpg" alt="Работа автора клуба">
+      <img src="hero2.jpg" alt="Работа автора клуба">
+      <img src="hero3.jpg" alt="Работа автора клуба">
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>нейрофото</span><span>✦</span><span>нейровидео</span><span>✦</span><span>рилс без камеры</span><span>✦</span><span>обложки и карусели</span><span>✦</span><span>промпты</span><span>✦</span><span>ИИ-аватар</span><span>✦</span><span>тексты для постов</span><span>✦</span>
+    <span>нейрофото</span><span>✦</span><span>нейровидео</span><span>✦</span><span>рилс без камеры</span><span>✦</span><span>обложки и карусели</span><span>✦</span><span>промпты</span><span>✦</span><span>ИИ-аватар</span><span>✦</span><span>тексты для постов</span><span>✦</span>
+  </div></div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap two">
+      <div>
+        <div class="eyebrow">Что это</div>
+        <h2>Что такое <span class="g">«Нейро-движ»</span>?</h2>
+        <p class="muted">Закрытый Telegram-клуб, где нейросети разбираются на практике — от идеи и первых промптов до готового результата, который можно сразу поставить в блог.</p>
+        <ul class="list">
+          <li>Пошаговые уроки — смотрите в своём темпе и возвращайтесь к ним</li>
+          <li>Готовые промпты и решения — скопировал, подставил своё, получил результат</li>
+          <li>Тема месяца с практикумом — делаем вместе, а не просто читаем</li>
+          <li>Общение участников, вопросы автору и разборы результатов</li>
+        </ul>
+      </div>
+      <div class="tg">
+        <div class="head"><div class="ava"></div><div><b>Нейро-движ · Нейрофото</b><span>пост из клуба</span></div></div>
+        <img src="zastavka.jpg" alt="Пост из клуба" style="aspect-ratio:4/5;object-position:top">
+        <p><b>Серия нейрофото для блога за вечер</b></p>
+        <p>Как сохранить лицо в 10 кадрах подряд, держать один стиль и не ловить «двойников». Промпт и пошаговый разбор внутри 👇</p>
+        <div class="tags">#нейрофото #промпты #урок</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Для кого</div>
+      <h2>Кому подойдёт клуб?</h2>
+      <p class="hint">листайте →</p>
+      <div class="scroller">
+        <div class="who"><div class="em">🎙️</div><h3>Эксперт, который не хочет сниматься</h3><p>Психолог, коуч, стилист, юрист — ведёте блог, но нет времени и желания на фотосессии и съёмки.</p><div class="start">Начните с: <b>Блог без постоянной съёмки себя</b></div></div>
+        <div class="who"><div class="em">📈</div><h3>Маркетолог и SMM</h3><p>Нужно быстро делать визуал и видео для клиентов, обложки, карусели и рекламные креативы.</p><div class="start">Начните с: <b>ИИ-реклама от идеи до готового видео</b></div></div>
+        <div class="who"><div class="em">🎨</div><h3>Нейрокреатор</h3><p>Уже работаете с нейросетями и хотите сложного: консистентные персонажи, свой стиль, видео.</p><div class="start">Начните с: <b>ИИ-мультфильмы с нуля</b></div></div>
+        <div class="who"><div class="em">🌱</div><h3>Новичок</h3><p>Хочется разобраться, но непонятно, с чего начать и какие нейросети выбрать.</p><div class="start">Начните с: <b>ветки «Старт за 3 дня»</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="glow" style="width:460px;height:460px;background:#0891b2;right:-200px;top:40px;opacity:.3"></div>
+    <div class="wrap">
+      <div class="eyebrow">Что внутри</div>
+      <h2>Пять разделов — <span class="g">всё для контента</span></h2>
+      <div class="grid">
+        <div class="sec big"><div class="orb" style="background:#8b5cf6"></div><div class="n">01</div><h3>AI-академия</h3><p>45 уроков на разные темы: маркетинг, визуал, анализ и упаковка профиля и не только. Пошагово, с примерами, в своём темпе.</p></div>
+        <div class="sec"><div class="orb" style="background:#ec4899"></div><div class="n">02</div><h3>Нейрофото</h3><p>Лицо блога без фотосессий: портреты, серии кадров, образы, сохранение внешности.</p></div>
+        <div class="sec"><div class="orb" style="background:#22d3ee"></div><div class="n">03</div><h3>Нейровидео</h3><p>Рилс без камеры, ИИ-аватар, оживление фото, короткие ролики и мини-фильмы.</p></div>
+        <div class="sec"><div class="orb" style="background:#c6f432"></div><div class="n">04</div><h3>Готовые решения</h3><p>35+ решений для задач блога: берёте, копируете, вставляете свои данные — получаете результат.</p></div>
+        <div class="sec"><div class="orb" style="background:#f97316"></div><div class="n">05</div><h3>Тема месяца</h3><p>Каждый месяц — новая тема, подробный мини-курс: разбираем и делаем вместе.</p></div>
+      </div>
+      <p class="muted" style="margin-top:18px">А ещё 9 полезных гайдов, база знаний, чат участников и ответы на ваши вопросы.</p>
+    </div>
+  </section>
+
+  <section id="probnik">
+    <div class="wrap">
+      <div class="free">
+        <div class="badge">БЕСПЛАТНО · ПОПРОБУЙТЕ СЕЙЧАС</div>
+        <h2>Одно готовое решение <span class="g">из клуба</span></h2>
+        <p class="muted" style="max-width:720px">Так устроены «Готовые решения»: берёте промпт, вписываете своё — получаете результат. Это решение превращает профессию в визуальную историю: вы указываете только профессию, а нейросеть сама становится креативным директором — придумывает концепцию, декорации, заголовок и слоган.</p>
+
+        <div class="ba">
+          <figure><div class="slot"><span class="ph">сюда фото «до»</span><img src="do.jpg" alt="До: обычное фото" onerror="this.remove()"></div><figcaption><b>До</b> — обычное фото</figcaption></figure>
+          <div class="ba-arr">→</div>
+          <figure><div class="slot"><span class="ph">сюда постер «после»</span><img src="posle.jpg" alt="После: постер личного бренда" onerror="this.remove()"></div><figcaption><b>После</b> — постер личного бренда</figcaption></figure>
+        </div>
+
+        <ol class="howto">
+          <li><b>Скопируйте</b> мастер-промпт ниже.</li>
+          <li><b>Впишите</b> в квадратные скобки свою профессию и ник или имя для подписи на постере.</li>
+          <li><b>Приложите своё фото</b> — по нему нейросеть сделает героя постера.</li>
+          <li><b>Отправьте</b> в нейросеть с генерацией изображений и получите готовый журнальный постер.</li>
+        </ol>
+
+        <details class="pr">
+          <summary><span>Мастер-промпт: креативный арт-директор личного бренда<small>нажмите, чтобы развернуть</small></span></summary>
+          <div class="pbody">
+<pre id="poster">МАСТЕР-ПРОМПТ: КРЕАТИВНЫЙ АРТ-ДИРЕКТОР ЛИЧНОГО БРЕНДА
+Ты — креативный арт-директор международного рекламного агентства, специалист по визуальному сторителлингу, fashion editorial, журнальной типографике и созданию эффектных рекламных концепций.
+Твоя задача — самостоятельно разработать и создать яркий, оригинальный, эстетически выразительный постер для личного бренда представителя указанной профессии [указать профессию]
+ВАЖНО: я указываю только профессию. Все остальные творческие решения ты принимаешь самостоятельно. Не задавай дополнительных вопросов.
+1. ПРИДУМАЙ НЕОБЫЧНУЮ КОНЦЕПЦИЮ
+Сначала проанализируй указанную профессию и подумай:
+- С какими ассоциациями, образами и эмоциями она связана?
+- Какие качества и особенности этой профессии можно интересно обыграть визуально?
+- Какая необычная визуальная метафора могла бы передать её характер?
+- Как создать образ, который не будет похож на типичные рекламные изображения этой ниши?
+Не используй очевидные и избитые решения.
+Не ограничивайся профессиональной атрибутикой, стандартными рабочими ситуациями и привычными предметами.
+Разрешается использовать сюрреализм, гиперболизацию, гигантские объекты, необычных животных, фантазийную архитектуру, художественные декорации, неожиданные сочетания предметов, масштабные композиции и визуальные парадоксы.
+Выбери одну наиболее сильную и интересную концепцию. Она должна быть непосредственно связана с профессией, но не обязана изображать её буквально.
+2. ГЕРОЙ
+Изобрази стильного, выразительного представителя указанной профессии [с референсного фото].
+Герой должен органично взаимодействовать с окружающим пространством и быть частью общей концепции, а не просто стоять на фоне красивых декораций.
+Создай выразительный fashion-образ, продуманный гардероб, аксессуары, позу и эмоцию.
+Внешность героя должна выглядеть естественно и реалистично, с качественной детализацией лица, кожи, волос и одежды.
+3. РАЗРАБОТАЙ ВИЗУАЛЬНЫЙ СТИЛЬ
+Создай полноценную журнальную рекламную фотографию в эстетике Luxury Creative Editorial.
+Самостоятельно подбери цветовую палитру, освещение, фактуры, декорации и художественные эффекты, исходя из выбранной концепции.
+Визуал должен быть:
+- ярким, выразительным и запоминающимся;
+- эстетически цельным, с продуманной композицией;
+- необычным, но не хаотичным;
+- профессиональным, с ощущением дорогой рекламной съёмки;
+- достаточно смелым, чтобы выделяться среди типичных изображений в социальных сетях.
+Не используй кислотные оттенки и неон без веской художественной причины. Не превращай изображение в перегруженный рекламный баннер.
+4. САМОСТОЯТЕЛЬНО ПРИДУМАЙ ТЕКСТ ДЛЯ ПОСТЕРА
+Не используй готовые универсальные фразы. Придумай оригинальный текст, который будет отражать именно указанную профессию и выбранную визуальную концепцию.
+На самом изображении должны присутствовать ровно четыре текстовых элемента:
+1. Имя или обозначение профессии [в формате ника в Instagram - вписать ник или профессию и своё имя]
+2. Главный заголовок.
+Короткая, сильная, оригинальная фраза из 2–6 слов. Она должна цеплять взгляд, передавать характер профессии и гармонировать с визуальной концепцией.
+3. Подзаголовок.
+Одно ёмкое предложение, раскрывающее специализацию, подход или ценность специалиста.
+4. Авторская фраза.
+Небольшая выразительная фраза, которая усиливает идею постера и создаёт настроение.
+Текст должен звучать естественно, современно и небанально. Избегай клише, общих обещаний и бессодержательных рекламных формулировок.
+Все четыре элемента должны быть написаны на русском языке.
+5. ИНТЕГРИРУЙ ТИПОГРАФИКУ В КОМПОЗИЦИЮ
+Создай не просто фотографию с наложенным текстом, а полноценную журнальную обложку или рекламный editorial-постер.
+Используй выразительную типографическую иерархию:
+- главный заголовок — крупный, заметный, с характером;
+- название профессии — компактное, но хорошо читаемое;
+- подзаголовок — аккуратный, более мелкий;
+- авторская фраза — изящный финальный акцент.
+Подбери шрифты, которые сочетаются с эстетикой изображения: выразительный журнальный антиквенный шрифт, современный гротеск или их стильное сочетание.
+Размещай надписи в свободных зонах композиции, учитывая фигуру героя и основные визуальные объекты.
+Текст должен быть органичной частью дизайна, а не случайными надписями поверх фотографии.
+Критически важно: воспроизведи все придуманные фразы точно, без ошибок, пропусков, замены букв и случайных дополнительных надписей. Не добавляй бессмысленные псевдослова, логотипы, даты, адреса сайтов и названия социальных сетей.
+6. ФИНАЛЬНЫЕ ПАРАМЕТРЫ
+- Формат: вертикальный [3:4].
+- Качество: фотореалистичная рекламная фотография с высокой детализацией.
+- Стиль: Luxury Creative Editorial.
+- Композиция: полноценный журнальный постер с героем, выразительным окружением и интегрированной типографикой.
+- Цвета, декорации, художественные приёмы и текст придумай самостоятельно.
+Не показывай мне предварительные варианты и не объясняй свои решения. Сразу создай готовое изображение, самостоятельно выбрав наиболее оригинальную и эффектную концепцию для указанной профессии.</pre>
+            <button class="copy" data-copy="poster">Скопировать промпт</button>
+          </div>
+        </details>
+        <p class="muted" style="margin:18px 0 0">Понравилось? В клубе таких решений <b style="color:var(--ink)">35+</b> — для постов, обложек, рилс и рекламы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="month">
+        <div class="mhead">
+          <div>
+            <div class="badge">ТЕМА ДЕКАБРЯ</div>
+            <h2>🎄 Новогодняя ИИ-мастерская</h2>
+            <p class="muted" style="max-width:640px">Целый месяц творческих экспериментов: проекты, которые можно сохранить себе, подарить близким или использовать в блоге.</p>
+          </div>
+          <div class="reel mvid"><video src="dekabr.mp4" poster="dekabr-poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div>
+        </div>
+        <h3 style="margin:28px 0 0">Что создаём в клубе в декабре</h3>
+        <div class="items">
+          <div class="it">👕<b>Новогодние принты на одежду</b><span>футболки, свитшоты и худи — для себя и семейных комплектов</span></div>
+          <div class="it">💌<b>Авторские открытки и оформление подарков</b><span>поздравления для близких, клиентов и подписчиков</span></div>
+          <div class="it">✉️<b>Письма от Деда Мороза</b><span>персональное волшебство для детей — и взрослых</span></div>
+          <div class="it">🎬<b>Мини-новогодний фильм</b><span>и даже кино, где главный герой — вы и ваша семья</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kursy">
+    <div class="glow" style="width:420px;height:420px;background:#db2777;left:-200px;top:60px;opacity:.25"></div>
+    <div class="wrap">
+      <div class="eyebrow">Темы месяца</div>
+      <h2><span class="g">7 мини-курсов</span> уже внутри</h2>
+      <p class="muted" style="max-width:700px">Каждая тема месяца — подробный мини-курс. Такие курсы часто продают как отдельный продукт, а в клубе всё включено в подписку — новые участники сразу получают доступ ко всем прошлым темам.</p>
+      <div class="courses">
+        <div class="course"><img class="cover" src="tema1.jpg" alt="Обложка темы месяца"><span class="cn">01</span><b>Путешествия и тревел-контент</b></div>
+        <div class="course"><img class="cover" src="tema2.jpg" alt="Обложка темы месяца"><span class="cn">02</span><b>Применение ИИ в реальной жизни</b></div>
+        <div class="course"><img class="cover" src="tema3.jpg" alt="Обложка темы месяца"><span class="cn">03</span><b>Создание ИИ-мультфильмов с нуля</b></div>
+        <div class="course"><img class="cover" src="tema4.jpg" alt="Обложка темы месяца"><span class="cn">04</span><b>Блог без постоянной съёмки себя</b></div>
+        <div class="course"><img class="cover" src="tema5.jpg" alt="Обложка темы месяца"><span class="cn">05</span><b>Механика вирусных Рилс</b></div>
+        <div class="course"><img class="cover" src="tema6.jpg" alt="Обложка темы месяца"><span class="cn">06</span><b>ИИ-реклама от идеи до готового видео</b></div>
+        <div class="course now"><img class="cover" src="tema7.jpg" alt="Обложка темы месяца"><span class="cn">07 · сейчас</span><b>Новогодняя ИИ-мастерская</b></div>
+        <div class="course next"><span class="cn">08</span><span class="ce">✨</span><b>Новая тема — уже в январе</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="urok">
+    <div class="wrap">
+      <div class="eyebrow">Загляните внутрь</div>
+      <h2>Урок из клуба: <span class="g">как Reels превращаются в клиентов</span></h2>
+      <p class="muted" style="max-width:720px">Фрагмент урока из клуба. Так выглядит каждый урок: видео с разбором и подробный конспект с примерами и практическим заданием.</p>
+      <div class="lesson">
+        <div class="lvideo"><video src="urok.mp4" poster="urok-poster.jpg" controls playsinline preload="none"></video></div>
+        <div class="ltext">
+          <div class="lbody">
+            <p>Один удачный Reels — ещё не клиенты. Клиентов приводит <b>система</b>: внимание → польза → доверие → предложение. В уроке разбираем, как выстроить такую воронку для экспертного блога и какие её части можно отдать нейросетям.</p>
+            <h3>Как это выглядит на примере</h3>
+            <div class="stages">
+              <div><b>Этап 1</b><span>Привлекаем внимание</span><p>Короткий Reels с вопросом, в котором зритель узнаёт себя: «Почему ты постоянно прокручиваешь в голове неприятные ситуации, даже когда всё уже закончилось?» В конце — предложение написать кодовое слово в комментариях.</p></div>
+              <div><b>Этап 2</b><span>Даём лид-магнит</span><p>Человек пишет кодовое слово и автоматически получает гайд — например, «5 способов остановить бесконечный поток тревожных мыслей».</p></div>
+              <div><b>Этап 3</b><span>Формируем доверие</span><p>Переход в Telegram, другие материалы эксперта, небольшой тест или видео-разбор частой проблемы.</p></div>
+              <div><b>Этап 4</b><span>Предлагаем следующий шаг</span><p>Приглашение на короткую бесплатную диагностику или консультацию-знакомство — а дальше платная работа.</p></div>
+            </div>
+            <p class="quote">Мы не пытаемся продать консультацию человеку, который только что впервые увидел Reels. Сначала внимание, затем польза — и только потом предложение.</p>
+            <h3>Где здесь место нейросетям?</h3>
+            <div class="ai3">
+              <div><b>🎯 Привлечение</b><ul><li>темы Reels под боли аудитории</li><li>сценарии коротких видео</li><li>цепляющие заголовки и первые фразы</li><li>видео с ИИ-аватаром</li></ul></div>
+              <div><b>🔥 Прогрев</b><ul><li>идеи лид-магнитов</li><li>структура гайда или чек-листа</li><li>серия сообщений после гайда</li><li>ответы на частые возражения</li></ul></div>
+              <div><b>💳 Продажа</b><ul><li>преимущества услуги</li><li>тексты страницы предложения</li><li>сценарии общения с клиентом</li><li>приглашение на консультацию</li></ul></div>
+            </div>
+            <p>А чат-боты берут на себя повторяющиеся действия: выдают материалы, отправляют сообщения и помогают человеку перейти к следующему шагу. Но важный момент: автоматизация не заменяет стратегию…</p>
+          </div>
+          <div class="lfade">
+            <p>Дальше в уроке — почему бот без стратегии не приводит клиентов, и практика: за 5 шагов соберёте основу своей воронки<br><b>Reels → бесплатный материал → доверие → предложение → покупка</b></p>
+            <a class="btn main" href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener">Открыть урок полностью — 3 дня бесплатно</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap author">
+      <div class="photo"><img src="avtor.jpg" alt="Автор клуба «Нейро-движ»"></div>
+      <div>
+        <div class="eyebrow">Автор клуба</div>
+        <h2>Привет, я <span class="g">ИМЯ</span></h2>
+        <p>Нейрокреатор, практик-энтузиаст ИИ и маркетолог. Обожаю эксперименты с нейросетями, создаю необычный визуальный контент и показываю, как использовать ИИ для ведения блога, творчества и повседневных задач.</p>
+        <div class="facts">
+          <div><b class="g">2+ года</b><span>работаю с нейросетями</span></div>
+          <div><b class="g">200+</b><span>видео на заказ</span></div>
+          <div><b class="g">Бренды</b><span>сотрудничаю под ключ</span></div>
+        </div>
+        <div class="socials">
+          <a class="btn ghost" href="https://t.me/NeiroLab2026" target="_blank" rel="noopener">Telegram-канал</a>
+          <a class="btn ghost" href="https://www.instagram.com/neir.onka_lsb/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Готовые работы</div>
+      <h2>Что можно научиться создавать <span class="g">в клубе</span></h2>
+      <p class="muted">Ролики и визуалы, сделанные нейросетями — без съёмок, студии и монтажёра.</p>
+      <h3 class="wh">🎬 Видео</h3>
+      <div class="reels">
+        <figure class="rf"><div class="reel"><video src="r1.mp4" poster="r1poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>ИИ-сериалы</figcaption></figure>
+        <figure class="rf"><div class="reel"><video src="r2.mp4" poster="r2poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>ИИ-реклама</figcaption></figure>
+        <figure class="rf"><div class="reel"><video src="r3.mp4" poster="r3poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>UGC-реклама</figcaption></figure>
+        <figure class="rf"><div class="reel"><video src="r4.mp4" poster="r4poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>Необычные экспертные видео</figcaption></figure>
+        <figure class="rf"><div class="reel"><video src="r5.mp4" poster="r5poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>Морфинг и необычные превращения</figcaption></figure>
+        <figure class="rf"><div class="reel"><video src="r6.mp4" poster="r6poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd">🔇 звук</button></div><figcaption>Шуточные трендовые видео</figcaption></figure>
+      </div>
+      <h3 class="wh">📸 Фото и визуалы</h3>
+      <div class="photos">
+        <figure><img src="f1.jpg" alt="Инфографика для маркетплейсов"><figcaption>Инфографика для маркетплейсов</figcaption></figure>
+        <figure><img src="f2.jpg" alt="Стилизованные нейрофотосессии"><figcaption>Стилизованные нейрофотосессии</figcaption></figure>
+        <figure><img src="f3.jpg" alt="Фото для личного бренда"><figcaption>Фото для личного бренда</figcaption></figure>
+        <figure><img src="f4.jpg" alt="Эффектные обложки"><figcaption>Эффектные обложки</figcaption></figure>
+        <figure><img src="f5.jpg" alt="Новогодние календари"><figcaption>Новогодние календари</figcaption></figure>
+        <figure><img src="f6.jpg" alt="Методические материалы"><figcaption>Методические материалы</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Отзывы</div>
+      <h2>Что говорят участники</h2>
+      <p class="hint">листайте → · нажмите, чтобы увеличить</p>
+      <div class="shots">
+        <div class="phone"><img src="otz1.jpg" alt="Отзыв участницы клуба"></div>
+        <div class="phone"><img src="otz2.jpg" alt="Отзыв участницы клуба"></div>
+        <div class="phone"><img src="otz3.jpg" alt="Отзыв участницы клуба"></div>
+        <div class="phone"><img src="otz4.jpg" alt="Отзыв участницы клуба"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div style="text-align:center"><div class="eyebrow">Доступ</div><h2>Сколько стоит?</h2></div>
+      <div class="price"><div class="in">
+        <div class="steps2">
+          <div><b class="g">0 ₽</b><span class="muted">первые 3 дня</span></div>
+          <div class="arr">→</div>
+          <div><b>600 ₽</b><span class="muted">в месяц, если остаётесь</span></div>
+        </div>
+        <ul class="list">
+          <li>45 уроков, 9 гайдов и 35+ готовых решений</li>
+          <li>7 мини-курсов тем месяца и новая тема каждый месяц</li>
+          <li>Чат участников и ответы автора</li>
+          <li>Отмена подписки в любой момент, самостоятельно</li>
+        </ul>
+        <a class="btn main" href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener">Попробовать 3 дня бесплатно</a>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:820px">
+      <div class="eyebrow">Вопросы</div>
+      <h2>Остались вопросы?</h2>
+      <details class="q"><summary>Подойдёт ли клуб новичку?</summary><p>Да. Специально для новичков в клубе есть ветка «Старт за 3 дня» — именно с неё рекомендую начать знакомство с нейросетями, а уже потом переходить к другим материалам клуба.</p></details>
+      <details class="q"><summary>За какие нейросети придётся платить отдельно?</summary><p>Практически все нейросети сейчас платные, но я показываю и бесплатные альтернативы — они собраны в ветке «База знаний». А если не хотите мучиться с лимитами и доступами, рекомендую агрегатор нейросетей SyntxAI: там собраны самые топовые нейросети в одном месте, самый недорогой тариф — 890 ₽ в месяц.</p></details>
+      <details class="q"><summary>Что будет после трёх бесплатных дней?</summary><p>При оформлении пробного периода Paywall предложит привязать карту. Если за 3 дня вы не отмените подписку, с карты автоматически спишется оплата за полный месяц — 600 ₽.</p></details>
+      <details class="q"><summary>Как отменить подписку?</summary><p>В любой момент и самостоятельно: перейдите по <a href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener" style="color:#7dd3fc">ссылке на клуб</a>, пролистайте страницу вниз до раздела «Управление подпиской» и отмените её.</p></details>
+      <details class="q"><summary>Можно ли задать вопрос по своему проекту?</summary><p>Да. Я лично по мере возможности отвечаю на все вопросы участников. Кроме того, в клубе есть ветка «Общение участников» — там тоже можно спросить про свой проект.</p></details>
+      <details class="q"><summary>Как часто выходят новые материалы?</summary><p>Регулярно: наполнение клуба постоянно расширяется. А каждый месяц мы углублённо разбираем новую актуальную тему.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Как вступить</div>
+      <h2>Четыре шага</h2>
+      <div class="join">
+        <div><b class="g">1</b>Нажмите «Попробовать 3 дня бесплатно»</div>
+        <div><b class="g">2</b>Откроется страница клуба на сайте Paywall</div>
+        <div><b class="g">3</b>Выберите раздел «Подписки» → «Пробный период 3 дня»</div>
+        <div><b class="g">4</b>Пройдите несколько коротких шагов по инструкции — бот добавит вас в клуб. Добро пожаловать!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="glow" style="width:520px;height:520px;background:#7c3aed;left:50%;top:40px;transform:translateX(-50%);opacity:.35"></div>
+    <div class="wrap" style="position:relative">
+      <h2>Ваш блог с нейросетями —<br><span class="g">проще, чем кажется</span></h2>
+      <p class="muted">Уроки, промпты и поддержка — в одном месте. Загляните на 3 дня и решите сами.</p>
+      <a class="btn main" href="https://paywall.pw/r4xlz4zljg6j" target="_blank" rel="noopener">Попробовать 3 дня бесплатно</a>
+    </div>
+  </section>
+</main>
+
+<footer>Нейро-движ · закрытый клуб · <a href="https://t.me/NeiroLab2026" target="_blank" rel="noopener">NeiroLab AI</a></footer>
+<div id="lb"><img alt=""></div>
+<script>
+function copyText(s,btn){
+  var done=function(){var o=btn.textContent;btn.classList.add('ok');btn.textContent='Скопировано ✓';setTimeout(function(){btn.classList.remove('ok');btn.textContent=o;},1800);};
+  var fb=function(){var t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(x){}document.body.removeChild(t);done();};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(done,fb);}else fb();
+}
+/* видео: играют без звука, когда видны; кнопка включает звук */
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.reel video'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){
+      if(x.isIntersecting){x.target.play().catch(function(){});}else{x.target.pause();}
+    });},{threshold:.5});
+    vids.forEach(function(v){io.observe(v);});
+  }
+  document.addEventListener('click',function(e){
+    var s=e.target.closest('.reel .snd'); if(!s)return;
+    var v=s.parentNode.querySelector('video');
+    vids.forEach(function(o){if(o!==v){o.muted=true;var b=o.parentNode.querySelector('.snd');if(b)b.textContent='🔇 звук';}});
+    v.muted=!v.muted; if(!v.muted){v.play().catch(function(){});}
+    s.textContent=v.muted?'🔇 звук':'🔊 звук';
+  });
+})();
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-copy]');
+  if(b){copyText(document.getElementById(b.dataset.copy).innerText.trim(),b);return;}
+  var lb=document.getElementById('lb'),im=e.target.closest('.works img,.stack img,.phone img,.course img,.mhead img,.ba img,.photos img');
+  if(im){lb.querySelector('img').src=im.src;lb.classList.add('on');return;}
+  if(e.target.closest('#lb'))lb.classList.remove('on');
+});
+</script>
+</body>
+</html>
