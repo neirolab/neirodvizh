@@ -334,7 +334,12 @@
     h3.wh{margin-top:24px}
     .reels{margin-top:16px}
     /* шапка */
-    .stack{height:320px;max-width:340px}
+    /* шапка: три фото — лента без наложения (веер только на компьютере) */
+    .stack{height:auto;max-width:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 14px;margin-top:6px}
+    .stack img{position:static;flex:0 0 64%;width:64%;scroll-snap-align:start;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+    .stack img:nth-child(n){transform:none}
+    .stack img:nth-child(3){order:-1}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
   }
   @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
 </style>
