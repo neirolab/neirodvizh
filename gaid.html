@@ -134,7 +134,14 @@
   .tile:hover{transform:translateY(-2px)}
   .tile.act{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
   .tile .tim{position:relative;display:block;aspect-ratio:4/5;background:linear-gradient(150deg,rgba(139,92,246,.45),rgba(236,72,153,.3) 60%,rgba(34,211,238,.3))}
-  .tile .tim img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .tile .tim{overflow:hidden}
+  .tile .tim .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.55) saturate(1.2);transform:scale(1.2)}
+  .tile .tim .tfg{position:relative;width:100%;height:100%;object-fit:contain}
+  .t7{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:100%;padding:12px 10px 40px}
+  .t7 span{display:block;border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap}
+  .t7a{background:rgba(255,255,255,.88);color:#3a3550;text-decoration:line-through;text-decoration-color:rgba(236,72,153,.7)}
+  .t7r{font-size:22px!important;padding:0!important;color:#fff}
+  .t7b{background:#0e0e18;color:var(--lime);border:1px solid rgba(198,244,50,.5)}
   .tile .temoji{display:flex;align-items:center;justify-content:center;height:100%;font-size:58px}
   .tile .tn{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:12px;background:var(--grad);color:#0a0a12;
     display:flex;align-items:center;justify-content:center;font-family:Unbounded,Arial,sans-serif;font-weight:700;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -239,13 +246,13 @@
 <h2 class="dhead">Неделя контента <span class="g">по дням</span></h2>
 <p class="dhint">Выбери день — откроется пошаговое задание с готовыми промптами. Один день — одна публикация.</p>
 <div class="tiles7" id="dni">
-<a class="tile" href="#den1"><span class="tim"><img src="gaid3.jpg" alt="" loading="lazy"><span class="tn">1</span></span><b>Лицо блога без фотосессии 🤩</b></a>
-<a class="tile" href="#den2"><span class="tim"><img src="gaid4.jpg" alt="" loading="lazy"><span class="tn">2</span></span><b>Карусель, которая объясняет 🎡</b></a>
-<a class="tile" href="#den3"><span class="tim"><img src="gaid5.jpg" alt="" loading="lazy"><span class="tn">3</span></span><b>Рилс, в котором тебя нет 😶‍🌫️</b></a>
-<a class="tile" href="#den4"><span class="tim"><img src="gaid6.jpg" alt="" loading="lazy"><span class="tn">4</span></span><b>До и после 🔎</b></a>
-<a class="tile" href="#den5"><span class="tim"><img src="gaid7.jpg" alt="" loading="lazy"><span class="tn">5</span></span><b>В кадре, но без камеры 👓</b></a>
-<a class="tile" href="#den6"><span class="tim"><img src="gaid8.jpg" alt="" loading="lazy"><span class="tn">6</span></span><b>Пост, который продаёт💰</b></a>
-<a class="tile" href="#den7"><span class="tim"><span class="temoji">♻️</span><span class="tn">7</span></span><b>Новый контент из старого поста🤫</b></a>
+<a class="tile" href="#den1"><span class="tim"><img class="tbg" src="gaid3.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid3.jpg" alt="" loading="lazy"><span class="tn">1</span></span><b>Лицо блога без фотосессии 🤩</b></a>
+<a class="tile" href="#den2"><span class="tim"><img class="tbg" src="gaid4.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid4.jpg" alt="" loading="lazy"><span class="tn">2</span></span><b>Карусель, которая объясняет 🎡</b></a>
+<a class="tile" href="#den3"><span class="tim"><img class="tbg" src="gaid5.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid5.jpg" alt="" loading="lazy"><span class="tn">3</span></span><b>Рилс, в котором тебя нет 😶‍🌫️</b></a>
+<a class="tile" href="#den4"><span class="tim"><img class="tbg" src="gaid6.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid6.jpg" alt="" loading="lazy"><span class="tn">4</span></span><b>До и после 🔎</b></a>
+<a class="tile" href="#den5"><span class="tim"><img class="tbg" src="gaid7.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid7.jpg" alt="" loading="lazy"><span class="tn">5</span></span><b>В кадре, но без камеры 👓</b></a>
+<a class="tile" href="#den6"><span class="tim"><img class="tbg" src="gaid8.jpg" alt="" aria-hidden="true" loading="lazy"><img class="tfg" src="gaid8.jpg" alt="" loading="lazy"><span class="tn">6</span></span><b>Пост, который продаёт💰</b></a>
+<a class="tile" href="#den7"><span class="tim"><span class="t7"><span class="t7a">📄 старый пост</span><span class="t7r">↓</span><span class="t7b">🎬 новый рилс</span><span class="t7b">✍️ новый пост</span></span><span class="tn">7</span></span><b>Новый контент из старого поста🤫</b></a>
 </div>
 <section class="dpanel" id="den1" hidden>
 <div class="dph"><span class="dn">1</span><div><small>День 1 из 7</small><h3>Лицо блога без фотосессии 🤩</h3></div></div>
