@@ -227,7 +227,9 @@
   .photo{position:relative;aspect-ratio:4/5;border-radius:26px;padding:3px;background:var(--grad);
     box-shadow:0 30px 70px rgba(139,92,246,.3)}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px;display:block}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 6px}
+  .author>div{min-width:0}
+  #inside,#kursy,.final{overflow-x:clip}
   .facts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
   .facts b{display:block;font-family:Unbounded,Arial,sans-serif;font-size:22px;line-height:1.2}
   .facts span{font-size:14px;color:var(--muted)}
@@ -288,7 +290,52 @@
     section{padding-top:64px}
     .photo{max-width:340px;margin:0 auto;width:100%}
   }
-  @media (max-width:480px){ .month .items,.join{grid-template-columns:1fr} .top .btn{display:none} }
+  @media (max-width:480px){ .month .items,.join{grid-template-columns:1fr} .top .btn{display:none}
+    .facts{gap:8px} .facts div{padding:12px 10px} .facts b{font-size:16px} .facts span{font-size:13px;line-height:1.35;display:block} }
+  /* только телефон: компактная версия (09.12) */
+  .m-only,.sec .ic,.lbtn{display:none}
+  @media (max-width:600px){
+    .m-only{display:block} .d-only{display:none}
+    section{padding-top:52px}
+    /* что такое */
+    .list li{padding:9px 0 9px 30px;font-size:15px}
+    .tg{max-width:290px;margin-top:6px}
+    /* пять разделов — лента */
+    .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:14px;padding:4px 2px 14px}
+    .sec{flex:0 0 76%;min-height:0;scroll-snap-align:start;padding:20px}
+    .sec .ic{display:block;font-size:42px;line-height:1;margin:12px 0 4px}
+    .sec h3{margin-top:8px;font-size:18px}
+    #inside .muted{font-size:15px}
+    /* готовое решение */
+    .free{padding:26px 18px}
+    .ba{gap:8px;margin:18px 0}
+    .ba-arr{font-size:22px}
+    ol.howto{font-size:15px}
+    /* декабрь */
+    .month{padding:28px 18px}
+    .mhead .mvid{max-width:190px}
+    .month .items{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    .month .it{font-size:28px;padding:14px 10px;text-align:center}
+    .month .it b{font-size:14px;line-height:1.3;margin:6px 0 0}
+    .month .it span{display:none}
+    /* мини-курсы — лента */
+    .courses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:14px;padding:4px 2px 14px}
+    .course{flex:0 0 64%;scroll-snap-align:start;min-height:0}
+    .course.next{flex-basis:46%}
+    .course:hover{transform:none}
+    /* урок: конспект по кнопке */
+    .ltext{display:none}
+    .lesson.open .ltext{display:block}
+    .lbtn{display:flex;justify-content:center;width:100%;max-width:340px;margin:0 auto;cursor:pointer;font:inherit;font-weight:700}
+    .lesson{margin-top:18px;gap:14px}
+    /* фото-работы — лента, как видео */
+    .photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 14px;margin-top:16px}
+    .photos figure{flex:0 0 58%;scroll-snap-align:start}
+    h3.wh{margin-top:24px}
+    .reels{margin-top:16px}
+    /* шапка */
+    .stack{height:320px;max-width:340px}
+  }
   @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
 </style>
 </head>
@@ -336,7 +383,8 @@
       <div>
         <div class="eyebrow">Что это</div>
         <h2>Что такое <span class="g">«Нейро-движ»</span>?</h2>
-        <p class="muted">Закрытый Telegram-клуб, где нейросети разбираются на практике — от идеи и первых промптов до готового результата, который можно сразу поставить в блог.</p>
+        <p class="muted d-only">Закрытый Telegram-клуб, где нейросети разбираются на практике — от идеи и первых промптов до готового результата, который можно сразу поставить в блог.</p>
+        <p class="muted m-only">Закрытый Telegram-клуб: нейросети на практике — от первого промпта до готового контента для блога.</p>
         <ul class="list">
           <li>Пошаговые уроки — смотрите в своём темпе и возвращайтесь к ним</li>
           <li>Готовые промпты и решения — скопировал, подставил своё, получил результат</li>
@@ -348,8 +396,8 @@
         <div class="head"><div class="ava"></div><div><b>Нейро-движ · Нейрофото</b><span>пост из клуба</span></div></div>
         <img src="zastavka.jpg" alt="Пост из клуба" style="aspect-ratio:4/5;object-position:top">
         <p><b>Серия нейрофото для блога за вечер</b></p>
-        <p>Как сохранить лицо в 10 кадрах подряд, держать один стиль и не ловить «двойников». Промпт и пошаговый разбор внутри 👇</p>
-        <div class="tags">#нейрофото #промпты #урок</div>
+        <p class="d-only">Как сохранить лицо в 10 кадрах подряд, держать один стиль и не ловить «двойников». Промпт и пошаговый разбор внутри 👇</p>
+        <div class="tags d-only">#нейрофото #промпты #урок</div>
       </div>
     </div>
   </section>
@@ -373,12 +421,13 @@
     <div class="wrap">
       <div class="eyebrow">Что внутри</div>
       <h2>Пять разделов — <span class="g">всё для контента</span></h2>
+      <p class="hint m-only">листайте →</p>
       <div class="grid">
-        <div class="sec big"><div class="orb" style="background:#8b5cf6"></div><div class="n">01</div><h3>AI-академия</h3><p>45 уроков на разные темы: маркетинг, визуал, анализ и упаковка профиля и не только. Пошагово, с примерами, в своём темпе.</p></div>
-        <div class="sec"><div class="orb" style="background:#ec4899"></div><div class="n">02</div><h3>Нейрофото</h3><p>Лицо блога без фотосессий: портреты, серии кадров, образы, сохранение внешности.</p></div>
-        <div class="sec"><div class="orb" style="background:#22d3ee"></div><div class="n">03</div><h3>Нейровидео</h3><p>Рилс без камеры, ИИ-аватар, оживление фото, короткие ролики и мини-фильмы.</p></div>
-        <div class="sec"><div class="orb" style="background:#c6f432"></div><div class="n">04</div><h3>Готовые решения</h3><p>35+ решений для задач блога: берёте, копируете, вставляете свои данные — получаете результат.</p></div>
-        <div class="sec"><div class="orb" style="background:#f97316"></div><div class="n">05</div><h3>Тема месяца</h3><p>Каждый месяц — новая тема, подробный мини-курс: разбираем и делаем вместе.</p></div>
+        <div class="sec big"><div class="orb" style="background:#8b5cf6"></div><div class="n">01</div><div class="ic">🎓</div><h3>AI-академия</h3><p>45 уроков на разные темы: маркетинг, визуал, анализ и упаковка профиля и не только. Пошагово, с примерами, в своём темпе.</p></div>
+        <div class="sec"><div class="orb" style="background:#ec4899"></div><div class="n">02</div><div class="ic">📸</div><h3>Нейрофото</h3><p>Лицо блога без фотосессий: портреты, серии кадров, образы, сохранение внешности.</p></div>
+        <div class="sec"><div class="orb" style="background:#22d3ee"></div><div class="n">03</div><div class="ic">🎬</div><h3>Нейровидео</h3><p>Рилс без камеры, ИИ-аватар, оживление фото, короткие ролики и мини-фильмы.</p></div>
+        <div class="sec"><div class="orb" style="background:#c6f432"></div><div class="n">04</div><div class="ic">🧩</div><h3>Готовые решения</h3><p>35+ решений для задач блога: берёте, копируете, вставляете свои данные — получаете результат.</p></div>
+        <div class="sec"><div class="orb" style="background:#f97316"></div><div class="n">05</div><div class="ic">🗓️</div><h3>Тема месяца</h3><p>Каждый месяц — новая тема, подробный мини-курс: разбираем и делаем вместе.</p></div>
       </div>
       <p class="muted" style="margin-top:18px">А ещё 9 полезных гайдов, база знаний, чат участников и ответы на ваши вопросы.</p>
     </div>
@@ -389,7 +438,8 @@
       <div class="free">
         <div class="badge">БЕСПЛАТНО · ПОПРОБУЙТЕ СЕЙЧАС</div>
         <h2>Одно готовое решение <span class="g">из клуба</span></h2>
-        <p class="muted" style="max-width:720px">Так устроены «Готовые решения»: берёте промпт, вписываете своё — получаете результат. Это решение превращает профессию в визуальную историю: вы указываете только профессию, а нейросеть сама становится креативным директором — придумывает концепцию, декорации, заголовок и слоган.</p>
+        <p class="muted d-only" style="max-width:720px">Так устроены «Готовые решения»: берёте промпт, вписываете своё — получаете результат. Это решение превращает профессию в визуальную историю: вы указываете только профессию, а нейросеть сама становится креативным директором — придумывает концепцию, декорации, заголовок и слоган.</p>
+        <p class="muted m-only">Вписываете свою профессию — нейросеть сама придумывает концепцию и делает журнальный постер.</p>
 
         <div class="ba">
           <figure><div class="slot"><span class="ph">сюда фото «до»</span><img src="do.jpg" alt="До: обычное фото" onerror="this.remove()"></div><figcaption><b>До</b> — обычное фото</figcaption></figure>
@@ -501,7 +551,9 @@
     <div class="wrap">
       <div class="eyebrow">Темы месяца</div>
       <h2><span class="g">7 мини-курсов</span> уже внутри</h2>
-      <p class="muted" style="max-width:700px">Каждая тема месяца — подробный мини-курс. Такие курсы часто продают как отдельный продукт, а в клубе всё включено в подписку — новые участники сразу получают доступ ко всем прошлым темам.</p>
+      <p class="muted d-only" style="max-width:700px">Каждая тема месяца — подробный мини-курс. Такие курсы часто продают как отдельный продукт, а в клубе всё включено в подписку — новые участники сразу получают доступ ко всем прошлым темам.</p>
+      <p class="muted m-only">Все прошлые темы сразу открыты новым участникам — входят в подписку.</p>
+      <p class="hint m-only">листайте →</p>
       <div class="courses">
         <div class="course"><img class="cover" src="tema1.jpg" alt="Обложка темы месяца"><span class="cn">01</span><b>Путешествия и тревел-контент</b></div>
         <div class="course"><img class="cover" src="tema2.jpg" alt="Обложка темы месяца"><span class="cn">02</span><b>Применение ИИ в реальной жизни</b></div>
@@ -519,9 +571,11 @@
     <div class="wrap">
       <div class="eyebrow">Загляните внутрь</div>
       <h2>Урок из клуба: <span class="g">как Reels превращаются в клиентов</span></h2>
-      <p class="muted" style="max-width:720px">Фрагмент урока из клуба. Так выглядит каждый урок: видео с разбором и подробный конспект с примерами и практическим заданием.</p>
+      <p class="muted d-only" style="max-width:720px">Фрагмент урока из клуба. Так выглядит каждый урок: видео с разбором и подробный конспект с примерами и практическим заданием.</p>
+      <p class="muted m-only">Так выглядит каждый урок: видео с разбором и подробный конспект.</p>
       <div class="lesson">
         <div class="lvideo"><video src="urok.mp4" poster="urok-poster.jpg" controls playsinline preload="none"></video></div>
+        <button class="btn ghost lbtn" type="button">Читать конспект урока ↓</button>
         <div class="ltext">
           <div class="lbody">
             <p>Один удачный Reels — ещё не клиенты. Клиентов приводит <b>система</b>: внимание → польза → доверие → предложение. В уроке разбираем, как выстроить такую воронку для экспертного блога и какие её части можно отдать нейросетям.</p>
@@ -692,6 +746,8 @@ function copyText(s,btn){
   });
 })();
 document.addEventListener('click',function(e){
+  var lbtn=e.target.closest('.lbtn');
+  if(lbtn){var ls=lbtn.closest('.lesson');ls.classList.toggle('open');lbtn.textContent=ls.classList.contains('open')?'Свернуть конспект ↑':'Читать конспект урока ↓';return;}
   var b=e.target.closest('button[data-copy]');
   if(b){copyText(document.getElementById(b.dataset.copy).innerText.trim(),b);return;}
   var lb=document.getElementById('lb'),im=e.target.closest('.works img,.stack img,.phone img,.course img,.mhead img,.ba img,.photos img');
